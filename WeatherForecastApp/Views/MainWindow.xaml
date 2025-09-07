@@ -1,0 +1,68 @@
+﻿<Window x:Class="WeatherForecastApp.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WeatherForecastApp.Views"
+        xmlns:viewmodels="clr-namespace:WeatherForecastApp.ViewModels"
+        xmlns:helpers="clr-namespace:WeatherForecastApp.Helpers"
+        mc:Ignorable="d"
+        Title="Hava Durumu Uygulaması" Height="800" Width="1200"
+        WindowStartupLocation="CenterScreen"
+        Style="{StaticResource MainAppWindowStyle}"
+        d:DataContext="{d:DesignInstance Type=viewmodels:MainViewModel, IsDesignTimeCreatable=True}">
+
+    <Window.Resources>
+        <helpers:TemperatureConverter x:Key="TemperatureConverter" />
+        <helpers:WeatherIconConverter x:Key="WeatherIconConverter" />
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <local:SearchControl Grid.Column="0" />
+
+            <Button Grid.Column="1" 
+                    Content="{Binding TemperatureUnit}"
+                    Command="{Binding ToggleUnitCommand}"
+                    Style="{StaticResource ToggleUnitButtonStyle}"
+                    Margin="10,0,0,0"
+                    VerticalAlignment="Center" />
+
+            <Button Grid.Column="2" 
+                    Command="{Binding RefreshCommand}"
+                    Style="{StaticResource RefreshButtonStyle}"
+                    Margin="10,0,0,0"
+                    VerticalAlignment="Center" />
+        </Grid>
+
+        <Grid Grid.Row="1" Margin="20,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*" />
+                <ColumnDefinition Width="3*" />
+            </Grid.ColumnDefinitions>
+
+            <local:CurrentWeatherControl Grid.Column="0" Margin="0,0,20,0" />
+
+            <local:ForecastControl Grid.Column="1" />
+        </Grid>
+
+        <Border Grid.RowSpan="2" Style="{StaticResource LoadingOverlayStyle}" Visibility="{Binding IsLoading, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                <TextBlock Text="Lütfen Bekleyin..." Style="{StaticResource LoadingTextStyle}"/>
+                <TextBlock Text="{Binding StatusMessage}" Style="{StaticResource LoadingStatusTextStyle}"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

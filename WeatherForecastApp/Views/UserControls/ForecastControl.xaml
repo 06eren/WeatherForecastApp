@@ -1,0 +1,60 @@
+﻿<UserControl x:Class="WeatherForecastApp.Views.UserControls.ForecastControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:WeatherForecastApp.Views.UserControls"
+             xmlns:viewmodels="clr-namespace:WeatherForecastApp.ViewModels"
+             xmlns:models="clr-namespace:WeatherForecastApp.Models"
+             xmlns:helpers="clr-namespace:WeatherForecastApp.Helpers"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="600"
+             d:DataContext="{d:DesignInstance Type=viewmodels:MainViewModel, IsDesignTimeCreatable=True}">
+
+    <UserControl.Resources>
+        <helpers:TemperatureConverter x:Key="TemperatureConverter" />
+        <helpers:WeatherIconConverter x:Key="WeatherIconConverter" />
+    </UserControl.Resources>
+
+    <Grid>
+        <Border Style="{StaticResource MainContentBorderStyle}">
+            <StackPanel>
+                <TextBlock Text="5 Günlük Tahmin" Style="{StaticResource ForecastHeaderStyle}" />
+                <ListBox ItemsSource="{Binding CurrentWeather.FiveDayForecast}" 
+                         Style="{StaticResource ForecastListBoxStyle}"
+                         Margin="0,10,0,0">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate DataType="models:ForecastItem">
+                            <Border Style="{StaticResource ForecastItemBorderStyle}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,10,0">
+                                        <TextBlock Text="{Binding DayOfWeekShort}" Style="{StaticResource ForecastDayTextStyle}" />
+                                        <TextBlock Text="{Binding Date, StringFormat='dd MMM'}" Style="{StaticResource ForecastDateTextStyle}" />
+                                    </StackPanel>
+
+                                    <Image Grid.Column="1" 
+                                           Source="{Binding IconCode, Converter={StaticResource WeatherIconConverter}}" 
+                                           Width="50" 
+                                           Height="50"
+                                           VerticalAlignment="Center"
+                                           HorizontalAlignment="Left" />
+
+                                    <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding MaxTemp, Converter={StaticResource TemperatureConverter}, ConverterParameter={StaticResource ViewModelInstance}}" Style="{StaticResource ForecastTempTextStyle}" />
+                                        <TextBlock Text="{Binding MinTemp, Converter={StaticResource TemperatureConverter}, ConverterParameter={StaticResource ViewModelInstance}}" Style="{StaticResource ForecastMinTempTextStyle}" />
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>
